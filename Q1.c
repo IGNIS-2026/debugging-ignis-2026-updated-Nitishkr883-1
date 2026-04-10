@@ -1,10 +1,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-int* processArray(int *arr, int n, int k, int *maxSum) {
+int *processArray(int *arr, int n, int k, int *maxSum) {//*After int
     int *reversed = malloc(n); 
 
-    for(int i = 0; i <= n; i++) { 
+    for(int i = 0; i < n; i++) { //Removing =sign
         reversed[i] = arr[n - i]; 
     }
 
@@ -12,14 +12,14 @@ int* processArray(int *arr, int n, int k, int *maxSum) {
     int currentSum = 0;
 
     for(int i = 0; i < k; i++)
-        currentSum += reversed[i] 
+        currentSum += reversed[i] ;// ;At the end
 
     *maxSum = currentSum;
 
     for(int i = k; i < n; i++) {
-        currentSum += reversed[i] - reversed[i - k];
+        currentSum += reversed[i] + reversed[i - k];  //replacing - with +
         
-        if(currentSum < *maxSum) { 
+        if(currentSum > *maxSum) {  // replacing < with > 
             *maxSum = currentSum;
         }
     }
